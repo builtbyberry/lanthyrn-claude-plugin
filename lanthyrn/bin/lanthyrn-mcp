@@ -1,0 +1,30 @@
+#!/bin/sh
+# Starts Lanthyrn's MCP server (`lanthyrn mcp`, inside the app) for Claude Code. The app can be
+# anywhere, so it's looked for: in /Applications, then ~/Applications, then by Spotlight. Nothing
+# but the server writes to stdout, which is the MCP channel; a missing app is said on stderr,
+# which `claude mcp list` and /mcp show.
+#
+# LANTHYRN_APPLICATIONS (folders, colon-separated) and LANTHYRN_NO_SPOTLIGHT are for its tests.
+
+folders="${LANTHYRN_APPLICATIONS:-/Applications:$HOME/Applications}"
+
+old_ifs="$IFS"
+IFS=:
+for folder in $folders; do
+    app="$folder/Lanthyrn.app/Contents/MacOS/lanthyrn"
+    if [ -x "$app" ]; then
+        IFS="$old_ifs"
+        exec "$app" mcp
+    fi
+done
+IFS="$old_ifs"
+
+if [ -z "$LANTHYRN_NO_SPOTLIGHT" ] && command -v mdfind >/dev/null 2>&1; then
+    found=$(mdfind "kMDItemCFBundleIdentifier == 'com.builtbyberry.lanthyrn'" 2>/dev/null | head -n 1)
+    if [ -n "$found" ] && [ -x "$found/Contents/MacOS/lanthyrn" ]; then
+        exec "$found/Contents/MacOS/lanthyrn" mcp
+    fi
+fi
+
+echo "Lanthyrn isn't installed on this Mac. Get it at https://lanthyrn.com, open it once, then restart Claude Code." >&2
+exit 1

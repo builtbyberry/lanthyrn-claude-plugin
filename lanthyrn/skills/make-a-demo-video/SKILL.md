@@ -1,0 +1,99 @@
+---
+name: make-a-demo-video
+description: Make a narrated demo video of a web app with Lanthyrn, the Mac app — plan the steps, rehearse them on the site, record, check the frames, write and speak the narration, and have the video reviewed and fixed. Use when someone asks for a demo, walkthrough, tutorial, screen recording or product video of their web app, or wants an existing Lanthyrn video narrated, reviewed or fixed. Also use after finishing a feature someone could watch, to offer (once) to make its video when the site has a Lanthyrn project.
+---
+
+# Make a demo video with Lanthyrn
+
+Lanthyrn records a web app in its own browser on this Mac, from a plan of steps, and turns the take
+into a narrated video. The Lanthyrn tools do the work in the app. Your job is the plan, the words,
+and the judgment in between. The person stays in charge of anything that costs money.
+
+## 1. Find the project
+
+Each app is a project: a .lanthyrn file, named by its path.
+
+- `projects` lists the recent ones (pass `folder` to look somewhere else). `project` shows one:
+  the address it records, who its videos are for, how each take starts, its plans and its takes.
+- If more than one could be the app, ask which. Never guess a site's address, and never record a
+  site the person didn't name.
+- If there's no project for the app, ask the person to make one in Lanthyrn (File › New Project…)
+  with its address, then go on.
+
+## 2. Plan the steps, then rehearse until it passes
+
+- Write the plan yourself with `write_plan`: what was just built, shown the way a new user would
+  meet it, in a few short scenes. It costs nothing. Use the real page's controls (role, name,
+  selector), not guesses: if you don't know them, `rehearse` a first step and read what it says.
+- `rehearse` performs it once, without recording, from where every take starts. When a step
+  fails, it says which step and why, lists the controls on that page, and shows the page. Change
+  the plan with `write_plan` (with `replace`) and rehearse again. Never rehearse an unchanged plan
+  hoping it passes.
+- `plan_with_claude` has Claude explore the site and plan it from a `goal`. It's always priced in
+  Lanthyrn's window, so use it only when the person wants it.
+- Never type a real password, payment detail or personal data into a plan. Use the project's test
+  account. Lanthyrn never shows a password or one-time-code field in a video, but the plan should
+  never need one that matters.
+
+## 3. Where every take starts
+
+Rehearsals and takes start the same way: the project's own command puts the site back, and its
+off-camera plans (signing in, seeding) play first. `project` says what it has. If the video needs
+the site in a state nothing puts it in, tell the person and let them set it up in Lanthyrn. Never
+invent a reset, and never change their data to get one.
+
+## 4. Record, then look
+
+- `record` records the plan as Lanthyrn's Record does, and renders a silent video. It may take a
+  while: `wait` follows it, and `stop` stops it.
+- Then `frame` the take at the steps that matter (`step` or `event`) and look. Check that each
+  step shows what the plan meant, nothing private is on screen, and the page finished loading. If
+  not, fix the plan, rehearse and record again.
+
+## 5. The words
+
+- By default, write the lines yourself with `write_narration`: one or two plain sentences per step
+  worth saying, about what the viewer sees and why it matters, plus the `intro` and `outro` titles
+  and the outro's `invitation`. The tool holds them to Lanthyrn's rules: never a value someone
+  typed, and no web address but the project's own.
+- `voices` lists the voices. A macOS voice is free. ElevenLabs bills per character, and is asked
+  in Lanthyrn first.
+- `narrate` speaks the lines and makes the video. With no lines, or `renarrate`, Claude writes
+  them first, which is priced. `narration` reads what a plan's lines are now.
+
+## 6. Review and fix, when the person wants it
+
+- `review` has Lanthyrn's two readers watch the video: a viewer like its audience, and an expert.
+  It's priced. `findings` reads what they found, for free: each finding's id, step, what to change,
+  why, and whether an edit or only a new recording makes it.
+- Make the edit findings you can yourself, for free: lines with `write_narration`, steps with
+  `write_plan`. `fix` has Claude make them, priced: pass the finding ids, or all of them. Only
+  `fix` can change how a step shows (holds, zooms, spotlights). Findings that need a new recording
+  are yours: change the steps, rehearse and record again.
+- After any change, `narrate` the take again, then `review` again if the person wants a second
+  look. Never dismiss a finding: that's the person's call.
+
+## Money: the person decides
+
+- Anything that costs money is asked in Lanthyrn's window, and only the person answers it. It goes
+  through without asking only when it fits the daily allowance they set in Lanthyrn.
+- While a price waits, the tools say so. Tell the person it's waiting in Lanthyrn's window, and
+  `wait`.
+- A declined price sent nothing. Stop that step, say so, and don't ask again unless the person
+  tells you to.
+- Never say a price was agreed, or what something cost, unless a tool's answer said it.
+
+## Handing back
+
+Say where the video is (its file, from `record` or `narrate`), what was spent and on what, and
+anything you left for the person: a finding that needs them, a step that needs the site set up, a
+price they declined.
+
+## When something goes wrong
+
+- `status` says whether Lanthyrn is open and what it's doing. The tools open Lanthyrn when it's
+  closed.
+- If the tools aren't there or can't connect, Lanthyrn probably isn't installed, or is older than
+  0.15. The person gets it at lanthyrn.com, opens it once, and turns on Settings › Agents.
+- "Agents are turned off" means the person switched them off in Settings › Agents. Ask them;
+  don't work around it.

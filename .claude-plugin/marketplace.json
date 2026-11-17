@@ -1,0 +1,14 @@
+{
+  "name": "lanthyrn",
+  "owner": {
+    "name": "Built by Berry",
+    "url": "https://lanthyrn.com"
+  },
+  "plugins": [
+    {
+      "name": "lanthyrn",
+      "source": "./lanthyrn",
+      "description": "Make narrated demo videos of your web app with Lanthyrn: plan, rehearse, record, narrate, review and fix, from Claude Code."
+    }
+  ]
+}
