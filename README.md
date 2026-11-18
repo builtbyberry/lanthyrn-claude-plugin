@@ -23,7 +23,8 @@ every tool twice: `claude mcp remove lanthyrn`.
 
 Planning, rehearsing, recording, and narrating with a Mac voice are free. Anything that costs
 money (Claude writing the lines, a review, a fix, an ElevenLabs voice) is asked in Lanthyrn's
-window, and only you answer it, unless it fits the daily allowance you set in Settings › Agents.
+window, and only you answer it, unless you let Claude make that project on its own and it fits
+the project's monthly allowance, both set in the project's panel.
 
 ## What's in it
 

@@ -76,7 +76,8 @@ invent a reset, and never change their data to get one.
 ## Money: the person decides
 
 - Anything that costs money is asked in Lanthyrn's window, and only the person answers it. It goes
-  through without asking only when it fits the daily allowance they set in Lanthyrn.
+  through without asking only when they let Claude make that project on its own and it fits the
+  project's monthly allowance, both set in Lanthyrn's project panel; `project` says what's left.
 - While a price waits, the tools say so. Tell the person it's waiting in Lanthyrn's window, and
   `wait`.
 - A declined price sent nothing. Stop that step, say so, and don't ask again unless the person
