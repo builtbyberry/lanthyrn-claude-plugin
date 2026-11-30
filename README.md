@@ -6,7 +6,7 @@ writes and speaks the narration, and has the video reviewed and fixed.
 
 ## Add it
 
-You need Lanthyrn 0.15 or later, opened once, with Settings › Agents turned on. Then, in a
+You need Lanthyrn 0.18 or later, opened once, with Settings › Agents turned on. Then, in a
 terminal:
 
 ```

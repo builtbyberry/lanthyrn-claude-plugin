@@ -1,6 +1,6 @@
 ---
 name: make-a-demo-video
-description: Make a narrated demo video of a web app with Lanthyrn, the Mac app — plan the steps, rehearse them on the site, record, check the frames, write and speak the narration, and have the video reviewed and fixed. Use when someone asks for a demo, walkthrough, tutorial, screen recording or product video of their web app, or wants an existing Lanthyrn video narrated, reviewed or fixed. Also use after finishing a feature someone could watch, to offer (once) to make its video when the site has a Lanthyrn project.
+description: Make a narrated or silent demo video of a web app with Lanthyrn, the Mac app — plan the steps, rehearse them on the site, record, check the frames, write and speak the narration (or write short on-screen callouts for a silent walkthrough), and have the video reviewed and fixed. Use when someone asks for a demo, walkthrough, tutorial, screen recording or product video of their web app, or a silent one, with no voice, for help pages or watching with the sound off, or wants an existing Lanthyrn video narrated, reviewed or fixed. Also use after finishing a feature someone could watch, to offer (once) to make its video when the site has a Lanthyrn project.
 ---
 
 # Make a demo video with Lanthyrn
@@ -19,12 +19,16 @@ Each app is a project: a .lanthyrn file, named by its path.
   site the person didn't name.
 - If there's no project for the app, ask the person to make one in Lanthyrn (File › New Project…)
   with its address, then go on.
+- A project for a Mac app (not a website) is recorded by the person in Lanthyrn. From here you can
+  only read it: `project`, `frame` and `findings`.
 
 ## 2. Plan the steps, then rehearse until it passes
 
 - Write the plan yourself with `write_plan`: what was just built, shown the way a new user would
   meet it, in a few short scenes. It costs nothing. Use the real page's controls (role, name,
-  selector), not guesses: if you don't know them, `rehearse` a first step and read what it says.
+  selector), not guesses: if you don't know them, `rehearse` the steps you're sure of. A rehearsal
+  that passes lists the controls of the page its last step left; one that fails lists the page's
+  where it stopped.
 - `rehearse` performs it once, without recording, from where every take starts. When a step
   fails, it says which step and why, lists the controls on that page, and shows the page. Change
   the plan with `write_plan` (with `replace`) and rehearse again. Never rehearse an unchanged plan
@@ -32,15 +36,22 @@ Each app is a project: a .lanthyrn file, named by its path.
 - `plan_with_claude` has Claude explore the site and plan it from a `goal`. It's always priced in
   Lanthyrn's window, so use it only when the person wants it.
 - Never type a real password, payment detail or personal data into a plan. Use the project's test
-  account. Lanthyrn never shows a password or one-time-code field in a video, but the plan should
+  account. A password or one-time-code field is typed by name, `"secret": "<name>"`, never as text;
+  if that secret isn't stored, the person adds it in Lanthyrn's Settings › Secrets. Lanthyrn never shows a password or one-time-code field in a video, but the plan should
   never need one that matters.
 
 ## 3. Where every take starts
 
 Rehearsals and takes start the same way: the project's own command puts the site back, and its
-off-camera plans (signing in, seeding) play first. `project` says what it has. If the video needs
+off-camera plans (signing in, seeding) play first. `project` says what it has. Rehearsals and takes
+act on the real site: what a plan creates is created every time, so with nothing to put the site
+back, each try adds to what the last one left. If the video needs
 the site in a state nothing puts it in, tell the person and let them set it up in Lanthyrn. Never
 invent a reset, and never change their data to get one.
+
+What the video needs the site to hold (a filled section, a client, an empty list) goes at the top
+of the plan as `wait` steps on its words. Every rehearsal and take checks them first and
+stops there, in those words, when the site isn't ready, instead of narrating over an empty box.
 
 ## 4. Record, then look
 
@@ -60,6 +71,28 @@ invent a reset, and never change their data to get one.
   in Lanthyrn first.
 - `narrate` speaks the lines and makes the video. With no lines, or `renarrate`, Claude writes
   them first, which is priced. `narration` reads what a plan's lines are now.
+
+## 5b. A silent video instead, or as well
+
+A plan can also make a silent video: short callouts beside each step's control instead of a voice,
+for help pages and people watching with the sound off. It's free, and never asked: no voice, no
+Claude. One plan makes both videos from the same take.
+
+- Write the callouts yourself with `write_callouts`: one per step usually, a few words saying what
+  to do ("Choose New project", "Type your email"). Each `step` is shown with its control; a callout
+  with `after` comes once the step is done, about what it led to ("Your project is ready"), and
+  `points` names what to point at instead (a toast, a new row). The same rules as narration hold:
+  never a value someone typed, no web address but the project's own. `pace` sets how long they stay
+  up: relaxed, standard or brisk.
+- Or leave them: `narrate` with `version` silent drafts them from the steps the first time.
+- If `write_callouts` isn't among Lanthyrn's tools, the app is too old for silent videos: ask the
+  person to update it. Never pass `version` to a tool that doesn't list it.
+- `narrate` with `version` silent makes the video and its subtitles. Then `frame` it with `version`
+  silent at the steps that matter, and check each callout is up beside what it names.
+- `narration` reads a plan's callouts too. `review`, `findings` and `fix` take `version` silent
+  as well: the readers are told the video has no voice and judge its callouts, and `fix` changes
+  only the callouts and their pace, then makes the silent video again. Both are priced, as for a
+  narrated video; changing the callouts yourself with `write_callouts` is free.
 
 ## 6. Review and fix, when the person wants it
 
@@ -95,6 +128,6 @@ price they declined.
 - `status` says whether Lanthyrn is open and what it's doing. The tools open Lanthyrn when it's
   closed.
 - If the tools aren't there or can't connect, Lanthyrn probably isn't installed, or is older than
-  0.15. The person gets it at lanthyrn.com, opens it once, and turns on Settings › Agents.
+  0.18. The person gets it at lanthyrn.com, opens it once, and turns on Settings › Agents.
 - "Agents are turned off" means the person switched them off in Settings › Agents. Ask them;
   don't work around it.
