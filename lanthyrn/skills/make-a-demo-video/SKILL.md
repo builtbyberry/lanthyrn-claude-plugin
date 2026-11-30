@@ -33,6 +33,9 @@ Each app is a project: a .lanthyrn file, named by its path.
   fails, it says which step and why, lists the controls on that page, and shows the page. Change
   the plan with `write_plan` (with `replace`) and rehearse again. Never rehearse an unchanged plan
   hoping it passes.
+- A rehearsal also fails at a step the page was still busy with when the next one began (a reply
+  still streaming in, a "Saving…"): the video would show it half done. Give that step an "until"
+  on the words it ends with (`{"shows": "…"}`), or on its busy message going (`{"gone": "Saving…"}`).
 - `plan_with_claude` has Claude explore the site and plan it from a `goal`. It's always priced in
   Lanthyrn's window, so use it only when the person wants it.
 - Never type a real password, payment detail or personal data into a plan. Use the project's test
@@ -56,7 +59,8 @@ stops there, in those words, when the site isn't ready, instead of narrating ove
 ## 4. Record, then look
 
 - `record` records the plan as Lanthyrn's Record does, and renders a silent video. It may take a
-  while: `wait` follows it, and `stop` stops it.
+  while: `wait` follows it, and `stop` stops it. If the plan's steps changed since it last passed
+  (the person may have edited it in Lanthyrn), it's tried once first and stops there the same way.
 - Then `frame` the take at the steps that matter (`step` or `event`) and look. Check that each
   step shows what the plan meant, nothing private is on screen, and the page finished loading. If
   not, fix the plan, rehearse and record again.

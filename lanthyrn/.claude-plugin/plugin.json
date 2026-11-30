@@ -1,6 +1,6 @@
 {
   "name": "lanthyrn",
-  "version": "0.18.0",
+  "version": "0.18.1",
   "description": "Make narrated demo videos of your web app with Lanthyrn, the Mac app: Claude Code plans the video, rehearses it on your site, records it, narrates it, and has it reviewed and fixed. Anything that costs money is asked in Lanthyrn's window. Needs Lanthyrn 0.18 or later.",
   "author": {
     "name": "Built by Berry",
