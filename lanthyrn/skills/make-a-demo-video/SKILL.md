@@ -17,8 +17,13 @@ Each app is a project: a .lanthyrn file, named by its path.
   the address it records, who its videos are for, how each take starts, its plans and its takes.
 - If more than one could be the app, ask which. Never guess a site's address, and never record a
   site the person didn't name.
-- If there's no project for the app, ask the person to make one in Lanthyrn (File › New Project…)
-  with its address, then go on.
+- If there's no project for the app, make one with `create_project`: its name, the address the
+  videos start at (the one the person gave), and who the videos are for as its `brief`. It starts
+  with nothing putting the site back between takes and no sign-in: say so, since the person sets
+  those in Lanthyrn.
+- Before you rehearse, check `project`'s `resetAgreed`. When it's false, rehearsals and takes are
+  refused until the person agrees in Lanthyrn to how the site is put back (Record, then Agree and
+  record): ask them first. Its list of secrets names the stored secrets a plan's `secret` steps can type.
 - A project for a Mac app (not a website) is recorded by the person in Lanthyrn. From here you can
   only read it: `project`, `frame` and `findings`.
 
@@ -105,7 +110,8 @@ Claude. One plan makes both videos from the same take.
   why, and whether an edit or only a new recording makes it.
 - Make the edit findings you can yourself, for free: lines with `write_narration`, steps with
   `write_plan`. `fix` has Claude make them, priced: pass the finding ids, or all of them. Only
-  `fix` can change how a step shows (holds, zooms, spotlights). Findings that need a new recording
+  `fix` can change how a step shows in the edit (zooms, spotlights, added holds); a step's `dwell`
+  in the plan holds too, but needs a new take. Findings that need a new recording
   are yours: change the steps, rehearse and record again.
 - After any change, `narrate` the take again, then `review` again if the person wants a second
   look. Never dismiss a finding: that's the person's call.
@@ -121,11 +127,19 @@ Claude. One plan makes both videos from the same take.
   tells you to.
 - Never say a price was agreed, or what something cost, unless a tool's answer said it.
 
+## The free path finishes on its own
+
+Your own plan (`write_plan`), your own lines (`write_narration`) with a macOS voice, or your own
+callouts (`write_callouts`), and no review: nothing is priced, so nothing waits on the person. A
+priced step the person doesn't answer within ten minutes is declined. When nobody may be at the
+Mac, take the free path, and say what a review or Claude's words would add.
+
 ## Handing back
 
-Say where the video is (its file, from `record` or `narrate`), what was spent and on what, and
-anything you left for the person: a finding that needs them, a step that needs the site set up, a
-price they declined.
+`save_video` puts the finished video where the person keeps it (~/Movies unless they say),
+named after its plan, with its subtitles and chapters beside it. Give them those files, what was
+spent and on what, and anything you left for them: a finding that needs them, a step that needs
+the site set up, a price they declined.
 
 ## When something goes wrong
 
